@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en" data-theme="corporate">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#3b82f6" />
+    <title>MVP Picks - AI sports-odds analysis</title>
+    <meta name="description" content="MVP Picks: AI-powered sports betting analysis with a transparent accuracy dashboard. Free Pick of the Day, $2 day pass, $12/mo subscription." />
+
+    <link rel="preconnect" href="https://storage.googleapis.com" />
+    <link rel="stylesheet" href="/css/app.css" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%233b82f6'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' font-family='Inter,system-ui,sans-serif' font-weight='700' font-size='32' fill='white'%3EM%3C/text%3E%3C/svg%3E" />
+  </head>
+  <body class="min-h-screen font-display bg-base-200 text-base-content">
+
+    <!-- Top bar -->
+    <header class="navbar bg-base-100 border-b border-base-200 sticky top-0 z-30">
+      <div class="container mx-auto max-w-5xl px-4 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-lg bg-primary text-primary-content flex items-center justify-center font-bold">M</div>
+          <span class="font-semibold tracking-tight">MVP Picks</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="manageSubBtn" class="btn btn-ghost btn-sm hidden">Manage</button>
+          <button id="unlockBtn" class="btn btn-primary btn-sm">Unlock</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container mx-auto max-w-5xl px-4 py-6 space-y-6">
+
+      <!-- DASHBOARD -->
+      <section id="dashboard" class="card bg-base-100 shadow-sm border border-base-200">
+        <div class="card-body">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-lg font-semibold">MVP Accuracy</h2>
+              <p class="text-sm text-base-content/60">Public, settled-only. Every grade is a real bet that finished.</p>
+            </div>
+            <span id="dashUpdated" class="text-xs text-base-content/50"></span>
+          </div>
+
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-4">
+            <div class="stat px-3 py-2 rounded-box bg-base-200">
+              <div class="stat-title text-xs">Last 3 days</div>
+              <div class="stat-value text-2xl ticker stat-glow" data-stat="last_3d">-</div>
+              <div class="stat-desc" data-record="last_3d">-</div>
+            </div>
+            <div class="stat px-3 py-2 rounded-box bg-base-200">
+              <div class="stat-title text-xs">Last 7 days</div>
+              <div class="stat-value text-2xl ticker" data-stat="last_7d">-</div>
+              <div class="stat-desc" data-record="last_7d">-</div>
+            </div>
+            <div class="stat px-3 py-2 rounded-box bg-base-200">
+              <div class="stat-title text-xs">Last 30 days</div>
+              <div class="stat-value text-2xl ticker" data-stat="last_30d">-</div>
+              <div class="stat-desc" data-record="last_30d">-</div>
+            </div>
+            <div class="stat px-3 py-2 rounded-box bg-base-200">
+              <div class="stat-title text-xs">All-time</div>
+              <div class="stat-value text-2xl ticker" data-stat="all_time">-</div>
+              <div class="stat-desc" data-record="all_time">-</div>
+            </div>
+          </div>
+
+          <div class="sparkline mt-4 h-24" id="sparkline" aria-label="90-day accuracy trend"></div>
+
+          <div id="bySport" class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-4"></div>
+        </div>
+      </section>
+
+      <!-- SPORT TABS -->
+      <section>
+        <div role="tablist" class="tabs tabs-boxed bg-base-100 border border-base-200 overflow-x-auto" id="sportTabs"></div>
+      </section>
+
+      <!-- PICK OF THE DAY -->
+      <section id="podSection" class="hidden">
+        <div class="alert bg-warning/10 border border-warning/40 text-base-content shadow-sm">
+          <div class="flex items-center gap-3">
+            <span class="badge badge-warning">Pick of the Day</span>
+            <span class="text-sm">Free for everyone. Updated daily.</span>
+          </div>
+        </div>
+        <div id="podCard" class="mt-3"></div>
+      </section>
+
+      <!-- PICKS LIST -->
+      <section>
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="text-base font-semibold">Today's picks</h3>
+          <span id="pickCount" class="text-xs text-base-content/50"></span>
+        </div>
+        <div id="picksList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </section>
+
+      <footer class="text-xs text-base-content/50 pt-6 pb-12 text-center">
+        For information and entertainment only. Not betting advice. Must be 18+ to use the service.
+        <a href="/terms.html" class="link link-primary">Terms</a>
+        <span class="mx-1">·</span>
+        <a href="/privacy.html" class="link link-primary">Privacy</a>
+      </footer>
+    </main>
+
+    <!-- UNLOCK MODAL -->
+    <dialog id="unlockModal" class="modal">
+      <div class="modal-box max-w-md">
+        <form method="dialog">
+          <button class="btn btn-sm btn-circle btn-ghost absolute right-2 top-2">x</button>
+        </form>
+        <h3 class="font-bold text-lg">Unlock all picks</h3>
+        <p class="text-sm text-base-content/70 mt-1">Pick of the Day stays free, always. Pick a tier to unlock the rest.</p>
+
+        <!-- 18+ acknowledgement -->
+        <label class="label cursor-pointer mt-3 justify-start gap-2 text-sm">
+          <input id="age18" type="checkbox" class="checkbox checkbox-sm" />
+          I confirm I am 18 years or older.
+        </label>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
+          <button data-mode="day" class="checkout-btn card border border-base-200 hover:border-primary hover:bg-primary/5 transition p-4 text-left">
+            <div class="flex items-baseline justify-between">
+              <span class="font-semibold">Day Pass</span>
+              <span class="text-xl font-bold">$2</span>
+            </div>
+            <span class="text-xs text-base-content/60">24-hour full access. Apple Pay supported.</span>
+          </button>
+          <button data-mode="sub" class="checkout-btn card border border-base-200 hover:border-primary hover:bg-primary/5 transition p-4 text-left">
+            <div class="flex items-baseline justify-between">
+              <span class="font-semibold">Subscribe</span>
+              <span class="text-xl font-bold">$12<span class="text-sm font-normal">/mo</span></span>
+            </div>
+            <span class="text-xs text-base-content/60">Continuous access. Cancel anytime.</span>
+          </button>
+        </div>
+        <div id="checkoutErr" class="text-error text-xs mt-2"></div>
+
+        <div class="divider text-xs text-base-content/40">already paid?</div>
+        <form id="recoverForm" class="flex gap-2">
+          <input id="recoverSid" type="text" placeholder="paste session id (cs_...) from your email" class="input input-bordered input-sm flex-1" />
+          <button class="btn btn-sm">Recover</button>
+        </form>
+        <div id="recoverErr" class="text-error text-xs mt-1"></div>
+      </div>
+      <form method="dialog" class="modal-backdrop"><button>close</button></form>
+    </dialog>
+
+    <!-- PICK DETAIL MODAL -->
+    <dialog id="pickModal" class="modal">
+      <div class="modal-box max-w-lg">
+        <form method="dialog"><button class="btn btn-sm btn-circle btn-ghost absolute right-2 top-2">x</button></form>
+        <div id="pickModalBody"></div>
+      </div>
+      <form method="dialog" class="modal-backdrop"><button>close</button></form>
+    </dialog>
+
+    <script type="module" src="/js/app.js"></script>
+  </body>
+</html>

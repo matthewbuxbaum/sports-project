@@ -1,0 +1,112 @@
+[
+  {
+    "id": "demo_nfl_001",
+    "sport": "americanfootball_nfl",
+    "sport_title": "NFL",
+    "home_team": "Kansas City Chiefs",
+    "away_team": "Buffalo Bills",
+    "commence_time": "2026-09-14T20:25:00Z",
+    "bookmakers": [
+      {
+        "key": "draftkings",
+        "title": "DraftKings",
+        "last_update": "2026-09-14T15:00:00Z",
+        "markets": [
+          {
+            "key": "h2h",
+            "last_update": "2026-09-14T15:00:00Z",
+            "outcomes": [
+              {"name": "Kansas City Chiefs", "price": -135},
+              {"name": "Buffalo Bills",      "price":  115}
+            ]
+          },
+          {
+            "key": "spreads",
+            "last_update": "2026-09-14T15:00:00Z",
+            "outcomes": [
+              {"name": "Kansas City Chiefs", "point": -2.5, "price": -110},
+              {"name": "Buffalo Bills",      "point":  2.5, "price": -110}
+            ]
+          },
+          {
+            "key": "totals",
+            "last_update": "2026-09-14T15:00:00Z",
+            "outcomes": [
+              {"name": "Over",  "point": 47.5, "price": -110},
+              {"name": "Under", "point": 47.5, "price": -110}
+            ]
+          }
+        ]
+      },
+      {
+        "key": "fanduel",
+        "title": "FanDuel",
+        "last_update": "2026-09-14T15:01:00Z",
+        "markets": [
+          {
+            "key": "h2h",
+            "last_update": "2026-09-14T15:01:00Z",
+            "outcomes": [
+              {"name": "Kansas City Chiefs", "price": -130},
+              {"name": "Buffalo Bills",      "price":  110}
+            ]
+          },
+          {
+            "key": "spreads",
+            "last_update": "2026-09-14T15:01:00Z",
+            "outcomes": [
+              {"name": "Kansas City Chiefs", "point": -2.5, "price": -112},
+              {"name": "Buffalo Bills",      "point":  2.5, "price": -108}
+            ]
+          },
+          {
+            "key": "totals",
+            "last_update": "2026-09-14T15:01:00Z",
+            "outcomes": [
+              {"name": "Over",  "point": 47, "price": -110},
+              {"name": "Under", "point": 47, "price": -110}
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "demo_nfl_002",
+    "sport": "americanfootball_nfl",
+    "sport_title": "NFL",
+    "home_team": "San Francisco 49ers",
+    "away_team": "Dallas Cowboys",
+    "commence_time": "2026-09-15T00:20:00Z",
+    "bookmakers": [
+      {
+        "key": "draftkings",
+        "title": "DraftKings",
+        "last_update": "2026-09-14T15:00:00Z",
+        "markets": [
+          {
+            "key": "h2h",
+            "outcomes": [
+              {"name": "San Francisco 49ers", "price": -180},
+              {"name": "Dallas Cowboys",      "price":  155}
+            ]
+          },
+          {
+            "key": "spreads",
+            "outcomes": [
+              {"name": "San Francisco 49ers", "point": -3.5, "price": -110},
+              {"name": "Dallas Cowboys",      "point":  3.5, "price": -110}
+            ]
+          },
+          {
+            "key": "totals",
+            "outcomes": [
+              {"name": "Over",  "point": 44.5, "price": -110},
+              {"name": "Under", "point": 44.5, "price": -110}
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

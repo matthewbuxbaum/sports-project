@@ -1,0 +1,14 @@
+{
+  "name": "sports-project-web",
+  "version": "0.1.0",
+  "description": "Frontend build (Tailwind + daisyUI corporate) for MVP Picks.",
+  "private": true,
+  "scripts": {
+    "build:css": "tailwindcss -i ./src/input.css -o ./dist/css/app.css --minify",
+    "watch:css": "tailwindcss -i ./src/input.css -o ./dist/css/app.css --watch"
+  },
+  "devDependencies": {
+    "daisyui": "^4.12.10",
+    "tailwindcss": "^3.4.10"
+  }
+}

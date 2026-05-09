@@ -1,0 +1,39 @@
+# Build artifacts
+/bin/
+/dist/
+*.exe
+
+# Go
+*.test
+*.out
+vendor/
+go.work
+go.work.sum
+
+# Node / frontend build
+node_modules/
+web/dist/css/*.css
+!web/dist/css/.gitkeep
+
+# Editor
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Local env / secrets (never commit)
+.env
+.env.local
+.envrc
+*.pem
+service-account-*.json
+credentials.json
+
+# Generated
+testdata/.cache/
+*.log
+coverage.out
+
+# Cursor / agents
+.cursor/

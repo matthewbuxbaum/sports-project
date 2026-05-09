@@ -1,0 +1,30 @@
+# Season boundaries per sport. Used to compute the "season" window in accuracy rollups.
+# When a season ends, bump start to the next season; rollups roll forward automatically.
+
+americanfootball_nfl:
+  current: "2026-2027"
+  start: "2026-09-01T00:00:00Z"
+
+americanfootball_ncaaf:
+  current: "2026-2027"
+  start: "2026-08-15T00:00:00Z"
+
+basketball_nba:
+  current: "2026-2027"
+  start: "2026-10-01T00:00:00Z"
+
+baseball_mlb:
+  current: "2026"
+  start: "2026-03-15T00:00:00Z"
+
+icehockey_nhl:
+  current: "2026-2027"
+  start: "2026-10-01T00:00:00Z"
+
+mma_mixed_martial_arts:
+  current: "2026"
+  start: "2026-01-01T00:00:00Z"
+
+soccer_usa_mls:
+  current: "2026"
+  start: "2026-02-01T00:00:00Z"

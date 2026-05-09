@@ -1,0 +1,66 @@
+steps:
+  # 1. Build the image
+  - name: gcr.io/cloud-builders/docker
+    id: build
+    args:
+      - build
+      - -t
+      - us-central1-docker.pkg.dev/$PROJECT_ID/sports-project/app:$SHORT_SHA
+      - -t
+      - us-central1-docker.pkg.dev/$PROJECT_ID/sports-project/app:latest
+      - -f
+      - deploy/Dockerfile
+      - .
+
+  # 2. Push tagged image
+  - name: gcr.io/cloud-builders/docker
+    id: push
+    args:
+      - push
+      - --all-tags
+      - us-central1-docker.pkg.dev/$PROJECT_ID/sports-project/app
+
+  # 3. Deploy server to Cloud Run
+  - name: gcr.io/google.com/cloudsdktool/cloud-sdk:slim
+    id: deploy-server
+    entrypoint: bash
+    args:
+      - -c
+      - |
+        gcloud run deploy mvp-picks-api \
+          --image=us-central1-docker.pkg.dev/$PROJECT_ID/sports-project/app:$SHORT_SHA \
+          --region=us-central1 \
+          --service-account=sports-api@$PROJECT_ID.iam.gserviceaccount.com \
+          --allow-unauthenticated \
+          --concurrency=80 \
+          --cpu=1 --memory=512Mi \
+          --min-instances=0 --max-instances=4 \
+          --set-env-vars=GCP_PROJECT=$PROJECT_ID,GCS_PRIVATE_BUCKET=sports-project-data,GCS_PUBLIC_BUCKET=sports-project-public,APP_URL=https://mvp-picks.${_DOMAIN_SUFFIX} \
+          --update-secrets=ANTHROPIC_API_KEY=claude-sdk-api-key:latest,ODDS_API_KEY=odds-api-key:latest,STRIPE_API_KEY=stripe-sports-api-key:latest,STRIPE_WEBHOOK_SECRET=stripe-webhook-secret:latest
+
+  # 4. Deploy worker as Cloud Run Job
+  - name: gcr.io/google.com/cloudsdktool/cloud-sdk:slim
+    id: deploy-worker
+    entrypoint: bash
+    args:
+      - -c
+      - |
+        gcloud run jobs deploy mvp-picks-worker \
+          --image=us-central1-docker.pkg.dev/$PROJECT_ID/sports-project/app:$SHORT_SHA \
+          --region=us-central1 \
+          --service-account=sports-worker@$PROJECT_ID.iam.gserviceaccount.com \
+          --command=/app/worker \
+          --args=--once \
+          --task-timeout=900 \
+          --max-retries=1 \
+          --cpu=1 --memory=1Gi \
+          --set-env-vars=GCP_PROJECT=$PROJECT_ID,GCS_PRIVATE_BUCKET=sports-project-data,GCS_PUBLIC_BUCKET=sports-project-public \
+          --update-secrets=ANTHROPIC_API_KEY=claude-sdk-api-key:latest,ODDS_API_KEY=odds-api-key:latest
+
+substitutions:
+  _DOMAIN_SUFFIX: a.run.app
+options:
+  logging: CLOUD_LOGGING_ONLY
+images:
+  - us-central1-docker.pkg.dev/$PROJECT_ID/sports-project/app:$SHORT_SHA
+  - us-central1-docker.pkg.dev/$PROJECT_ID/sports-project/app:latest

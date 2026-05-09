@@ -1,0 +1,46 @@
+# Sports the app surfaces. The worker polls only sports listed as `active: true`.
+# To stay within the Odds API free tier (500/mo), keep the active list small (1 sport at a time
+# during launch) and bump POLL_INTERVAL_MIN to 360 (6h).
+
+sports:
+  - key: americanfootball_nfl
+    label: NFL
+    espn_sport: football
+    espn_league: nfl
+    active: true
+    season_phase: in_season
+
+  - key: basketball_nba
+    label: NBA
+    espn_sport: basketball
+    espn_league: nba
+    active: false
+    season_phase: in_season
+
+  - key: baseball_mlb
+    label: MLB
+    espn_sport: baseball
+    espn_league: mlb
+    active: false
+    season_phase: in_season
+
+  - key: icehockey_nhl
+    label: NHL
+    espn_sport: hockey
+    espn_league: nhl
+    active: false
+    season_phase: in_season
+
+  - key: americanfootball_ncaaf
+    label: NCAAF
+    espn_sport: football
+    espn_league: college-football
+    active: false
+    season_phase: in_season
+
+  - key: mma_mixed_martial_arts
+    label: MMA
+    espn_sport: mma
+    espn_league: ufc
+    active: false
+    season_phase: year_round

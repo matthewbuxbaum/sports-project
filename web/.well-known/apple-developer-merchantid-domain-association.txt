@@ -1,0 +1,5 @@
+; Apple Pay domain verification placeholder.
+; Replace this file with the contents Stripe gives you in:
+;   Dashboard -> Settings -> Payment methods -> Apple Pay -> Add new domain
+; Once swapped in, Apple Pay will be available in the Stripe Checkout iframe
+; and on Apple devices.
